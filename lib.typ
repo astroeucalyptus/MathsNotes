@@ -29,7 +29,6 @@
 	title: [],
     date: [],
     year: [],
-    course_type: [],
     course_name: [],
     thm_level: 5,
 
