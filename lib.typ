@@ -195,12 +195,25 @@
     
 
     if box_clean {
-    [
-        #text(fill: box_colour, weight: "bold")[#label_text #number #if block_name != none {text(style: "italic", weight: "regular")[#block_name]}]
-    ]
-    v(-0.4em)
-    pad(left: 1em)[#text(font: current_non_heading_font)[#body]]
-    v(0.5em)
+        if label_text == "Example"  {
+            line(length: 100%)
+            v(-0.5em)
+            [
+            #text(fill: box_colour, weight: "bold")[#label_text #number #if block_name != none {text(style: "italic", weight: "regular")[#block_name]}]
+            ]
+            v(-0.4em)
+            pad(left: 1em)[#text(font: current_non_heading_font)[#body]]
+            v(-0.5em)
+            line(length: 100%)
+        } else {
+            [
+            #text(fill: box_colour, weight: "bold")[#label_text #number #if block_name != none {text(style: "italic", weight: "regular")[#block_name]}]
+            ]
+            v(-0.4em)
+            pad(left: 1em)[#text(font: current_non_heading_font)[#body]]
+            v(0.5em)
+        }
+    
     
     } else {
         [      
