@@ -1,0 +1,4 @@
+[package]
+name = "NoTLaTeX"
+version = "0.1.0"
+entrypoint = "lib.typ"
