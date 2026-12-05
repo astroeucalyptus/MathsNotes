@@ -2,7 +2,6 @@
 #import "@preview/headcount:0.1.1":*
 #import "@preview/tschich:0.2.0": *
 #import "@preview/outrageous:0.4.1"
-#import "@preview/headcount:0.1.1": *
 #import "@preview/faboxyst:0.1.0":*  // FOR THM BOXES
 #show: faboxyst.with(theme: themes.notebook)
 
@@ -30,7 +29,7 @@
     date: [],
     year: [],
     course_name: [],
-    thm_level: 5,
+    thm_level: 2,
 
     heading_type: "1.1",
     text_size: 10pt,
@@ -73,7 +72,7 @@
 
     set page(
         //margin: tschich(210mm, 297mm),
-        margin: (top: 3cm, bottom: 3cm, left: 3cm, right: 3cm),
+        margin: (top: 3cm, bottom: 3cm, left: 2cm, right: 2cm),
         numbering: "1",
         footer: context {
             if counter(page).get().first() !=1 {
@@ -126,8 +125,6 @@
     
     }
 
-
-
 #let medium_1(level: 1, body) = {
     pagebreak()
     heading(level: level, numbering: none, [
@@ -138,6 +135,7 @@
         #v(3cm)
         #text(size: 20pt, weight: "bold")[#body]
         #v(3cm)
+
     ]
     }
 
@@ -158,7 +156,9 @@
 }
 
 #let unnum_heading(level: 1, body) = heading(level: level, numbering: none, body) 
-
+#let TODO(body) = {
+	text(fill: red)[*TODO:* #body]
+}
 
 // #let math-counter = counter("theorem")
 // #show heading: reset-counter(math-counter, levels: current_thm_level)
@@ -239,4 +239,3 @@
 
 // CLEAN BOXES (i.e not in a box)
 #let example(block_name, title: none, body) = maths_block_template("Example", block_name, body, box_clean: true )
- 
