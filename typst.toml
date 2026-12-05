@@ -1,4 +1,10 @@
 [package]
-name = "NoTLaTeX"
+name = "MathsNotes"
 version = "0.1.0"
 entrypoint = "lib.typ"
+authors = ["astroeucalyptus"]
+license = "MIT"
+description = "Maths oriented notes Typst package"
+categories = ["book", "layout"]
+disciplines = ["mathematics", "physics"]
+repository = "https://github.com/astroeucalyptus/MathsNotes"
