@@ -125,42 +125,35 @@
             let current_non_heading_font = gv_non_heading_font.get()
 
             // CLEAN BOXES
-
             if box_clean {
-
                 if label_text == "Example" {
 					align(left)[
-                    #line(length: 100%)
-                    #v(-0.5em)
-
-                        #text(fill: box_colour, weight: "bold")[
-                            #label_text
-                            #if number != none { [ #number] }
-                            #if block_name != none {
-                                text(style: "italic", weight: "regular")[
-                                    #block_name 
-                                ] 
-                            }
-                        ]
+						#line(length: 100%)
+						#v(-0.5em)
+						#text(fill: box_colour, weight: "bold")[
+							#label_text
+							#if number != none { [ #number] }
+							#if block_name != none {
+								text(style: "italic", weight: "regular")[
+									#block_name 
+								] 
+							}
+					]
                     #v(-0.4em)
 					#body
                     #v(-0.5em)
                     #line(length: 100%)
 					]
 
-                } else {
+            } else {
 
-                    [
-                        #text(fill: box_colour, weight: "bold")[
-                            #label_text
-                            #if number != none { [ #number] }
-                            #if block_name != none {
-                                text(style: "italic", weight: "regular")[
-                                    #block_name
-                                ]
-                            }
-                        ]
-                    ]
+                    [#text(fill: box_colour, weight: "bold")[
+						#label_text
+						#if number != none { [ #number] }
+						#if block_name != none {
+							text(style: "italic", weight: "regular")[
+								#block_name
+							]}]]
                     v(-0.4em)
                     pad(left: 1em)[
                         #text(font: current_non_heading_font)[
@@ -170,6 +163,7 @@
                     v(0.5em)
                 }
             } else {
+
                 // FABOXY BOXES
                 fabox(
                     title: [
@@ -187,97 +181,29 @@
 					width: 100% // added after the 0.1.0 -> 0.3.0 faboxyst update
                 )[
                     #body
-                ]
-            }
-        }
-    ]
-}
 
+                ]}}]}
 
 // COLOURED BOXES
 
-#let theorem(..args) = maths_block_template(
-    "Theorem",
-    "theorem",
-    box_outline: white,
-    box_colour: rgb(0, 111, 41),
-    ..args
-)
-
-#let proposition(..args) = maths_block_template(
-    "Proposition",
-    "proposition",
-    box_colour: rgb(159, 184, 37),
-    ..args
-)
-
-#let definition(..args) = maths_block_template(
-    "Definition",
-    "definition",
-    box_colour: rgb(168, 69, 0),
-    ..args
-)
-
-#let law(..args) = maths_block_template(
-    "Law",
-    "law",
-    box_colour: rgb(255, 45, 60),
-    ..args
-)
-
-#let principal(..args) = maths_block_template(
-    "Principal",
-    "principal",
-    box_colour: rgb(255, 150, 0),
-    ..args
-)
-
-#let properties(..args) = maths_block_template(
-    "Properties",
-    "properties",
-    box_colour: rgb(70, 200, 240),
-    ..args
-)
+#let theorem(..args) = maths_block_template("Theorem","theorem",box_outline: white,box_colour: rgb(0, 111, 41),..args)
+#let proposition(..args) = maths_block_template("Proposition","proposition",box_colour: rgb(159, 184, 37),..args)
+#let definition(..args) = maths_block_template("Definition","definition",box_colour: rgb(168, 69, 0),..args)
+#let law(..args) = maths_block_template("Law","law", box_colour: rgb(255, 45, 60),..args )
+#let principal(..args) = maths_block_template("Principal","principal", box_colour: rgb(255, 150, 0), ..args)
+#let properties(..args) = maths_block_template("Properties","properties",box_colour: rgb(70, 200, 240),..args)
 
 // UNCOLOURED BOXES
-
-#let corollary(..args) = maths_block_template(
-    "Corollary",
-    "corollary",
-    ..args
-)
-
-#let lemma(..args) = maths_block_template(
-    "Lemma",
-    "lemma",
-    ..args
-)
-
-#let proof(..args) = maths_block_template(
-    "Proof",
-    "proof",
-    ..args
-)
+#let corollary(..args) = maths_block_template("Corollary","corollary",..args)
+#let lemma(..args) = maths_block_template("Lemma","lemma",..args)
+#let proof(..args) = maths_block_template("Proof","proof", ..args)
 
 // CLEAN BOXES
-
-#let example(..args) = maths_block_template(
-    "Example",
-    "example",
-    box_clean: true,
-    ..args
-)
+#let example(..args) = maths_block_template("Example","example",box_clean: true, ..args)
 
 
 
-//////////////////
-// MAIN FUNCTION
-//////////////////
-
-
-
-
- #let ordinal(n) = {  // for the dates
+#let ordinal(n) = {  // for the dates
     let suffix = if calc.rem(n, 100) in (11, 12, 13) {
         "th"
     } else {
@@ -290,6 +216,11 @@
 
     str(n) + suffix
 }
+
+
+//////////////////
+// MAIN FUNCTION
+//////////////////
 
 #let MathsNotes(
     // course_name only accepts {maths, physics, science, astro, and nothing} 

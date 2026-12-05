@@ -1,8 +1,8 @@
-# MathNotes
+# MathNotes 0.2.0
 A Typst package for my mathematics notes. 
 
 ## Setup
-To use MathsNotes in a typst document
+To use MathsNotes in a typst document 
 ```
 #show: MathsNotes.with(
     author: [],
@@ -41,7 +41,6 @@ Referencing it with `@thm:some_important` would display the Theorem (or whatever
 Outlines of theorems and the like are also possible with 
 ```
 #outline(
-    title: [List of Theorems],
     target: figure.where(kind: "theorem"),
 )
 ```
@@ -50,4 +49,5 @@ Used Typst packages
 - [physica](https://github.com/Leedehai/typst-physics/) for the ease of use derivatives
 - [outrageous](https://github.com/RubixDev/typst-outrageous) for manipulation of the outline
 - [faboxyst](https://github.com/fergousA/faboxyst) for the Theorem boxes
+
 I also drew inspiration the package [obelisk](https://typst.app/universe/package/obelisk) for the theorem numbering code. 
